@@ -164,14 +164,13 @@ export default function Header() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex justify-between items-center h-16">
           {/* ── Logo ─────────────────────────────────────────────────────── */}
-          <div className="shrink-0">
+          <div className="relative h-10 w-32 sm:w-40">
             <Link href="/" className="flex items-center">
               <Image
                 src="/struct-a/logont.jpeg"
                 alt="Logo STRUCT-A"
-                width={180}
-                height={80}
-                className="h-10 w-auto object-contain"
+                fill
+                className="object-contain"
                 priority
               />
             </Link>
