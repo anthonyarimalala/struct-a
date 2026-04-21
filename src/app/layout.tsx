@@ -1,4 +1,5 @@
 // app/layout.tsx
+import Footer from "@/components/Footer";
 import "./globals.css";
 import Header from "@/components/Header"; // Importation du composant
 
@@ -14,6 +15,7 @@ export default function RootLayout({
         <Header />
         {/* On ajoute pt-20 pour compenser les 80px de hauteur du Header fixed */}
         <main className="pt-20">{children}</main>
+        <Footer />
       </body>
     </html>
   );
