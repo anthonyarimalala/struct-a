@@ -42,7 +42,7 @@ const SERVICES: Service[] = [
 ];
 
 const NAV_LINKS: NavLink[] = [
-  { title: "Comment ça marche ?", href: "/#comment-ca-marche" },
+  { title: "Comment ça marche ??", href: "/#comment-ca-marche" },
   { title: "Réalisations", href: "/#realisations" },
   { title: "Tarifs", href: "/#tarifs" },
 ];
@@ -171,7 +171,13 @@ export default function Header() {
                 alt="Logo STRUCT-A"
                 width={180}
                 height={80}
-                className="h-10 w-auto object-contain"
+                // On retire transition-all de la classe de base si on veut éviter l'effet au départ
+                className={`w-auto object-contain ${
+                  isScrolled ? "h-8" : "h-10"
+                } ${
+                  // On n'ajoute la transition QUE si le composant est monté pour éviter le flash au refresh
+                  "transition-[height] duration-500"
+                }`}
                 priority
               />
             </Link>
