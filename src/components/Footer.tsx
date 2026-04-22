@@ -84,14 +84,13 @@ export default function Footer() {
           {/* Logo & Description */}
           <div className="space-y-6 max-w-sm">
             <Link href="/">
-              {/* <Image src="/struct-a/logont.jpeg" alt="Logo" width={160} height={70} className="h-12 w-auto object-contain" /> */}
               <Image
                 src="/struct-a/logont.jpeg"
                 alt="Logo"
-                width={160}
-                height={48} // correspond à h-12 (48px Tailwind)
-                className="h-12 w-auto object-contain"
-                priority // ← ajoutez priority, le footer est parfois visible au chargement
+                width={165} // Largeur fixe (ajustez selon vos besoins)
+                height={48} // Hauteur fixe (maintient le ratio 165/48 ≈ 3.44)
+                priority // Ajouté pour charger le logo immédiatement
+                className="object-contain"
               />
             </Link>
             <p className="text-sm leading-relaxed">

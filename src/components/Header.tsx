@@ -165,27 +165,16 @@ export default function Header() {
         <div className="flex justify-between items-center h-16">
           {/* ── Logo ─────────────────────────────────────────────────────── */}
 
-          {/* <div className="relative h-10 w-32 sm:w-40">
-            <Link href="/" className="flex items-center">
-              <Image
-                src="/struct-a/logont.jpeg"
-                alt="Logo STRUCT-A"
-                fill
-                className="object-contain"
-                priority
-              />
-            </Link>
-          </div> */}
-          <Link href="/" className="flex items-center">
+          <div className="flex items-center">
             <Image
               src="/struct-a/logont.jpeg"
               alt="Logo STRUCT-A"
-              width={160}
-              height={40}
-              className="h-10 w-auto object-contain"
+              width={165}
+              height={48}
               priority
+              className="h-10 w-auto object-contain"
             />
-          </Link>
+          </div>
 
           {/* ── Hamburger (mobile/tablette) ───────────────────────────────── */}
           <div className="lg:hidden absolute left-1/2 -translate-x-1/2">
