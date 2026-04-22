@@ -1,0 +1,28 @@
+/* app/globals.css */
+@keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  
+  /* Ajout de opacity: 0 par défaut sur la classe d'animation */
+  .animate-fade-in-up {
+    opacity: 0;
+    animation: fadeInUp 0.8s ease-out forwards;
+  }
+  
+  /* Optionnel : un très léger délai pour garantir que l'animation démarre après le rendu initial */
+  /* .animate-fade-in-up {
+    opacity: 0;
+    animation: fadeInUp 0.8s ease-out 0.1s forwards;
+  } */
+  
+  .animation-delay-200 {
+    animation-delay: 0.2s;
+    opacity: 0;
+    animation-fill-mode: forwards;
+  }
+  .animation-delay-400 {
+    animation-delay: 0.4s;
+    opacity: 0;
+    animation-fill-mode: forwards;
+  }

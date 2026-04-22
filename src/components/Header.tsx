@@ -293,7 +293,7 @@ export default function Header() {
             <motion.div whileHover={{ scale: 1.02 }} whileTap={{ scale: 0.98 }}>
               <Link
                 href="/contact"
-                className="px-3 sm:px-6 py-2.5 border border-[#e5e7eb] text-[#111827] font-semibold hover:border-[#111827] hover:bg-[#f9fafb] transition-all text-sm flex items-center gap-2 rounded-[6px]"
+                className="px-3 sm:px-6 py-2.5 border border-[#e5e7eb] text-[#111827] font-semibold hover:border-[#111827] hover:bg-[#f9fafb] transition-all text-sm flex items-center gap-2 rounded-md"
               >
                 <Phone className="w-4 h-4" />
                 <span className="hidden sm:inline">Contact</span>
@@ -303,7 +303,7 @@ export default function Header() {
             <motion.div whileHover={{ scale: 1.02 }} whileTap={{ scale: 0.98 }}>
               <Link
                 href="/#demarrer"
-                className="px-4 sm:px-7 py-2.5 text-white font-bold text-sm transition-all flex items-center gap-2 rounded-[6px] shadow-[0_10px_20px_-5px_rgba(255,49,49,0.4)]"
+                className="px-4 sm:px-7 py-2.5 text-white font-bold text-sm transition-all flex items-center gap-2 rounded-md shadow-[0_10px_20px_-5px_rgba(255,49,49,0.4)]"
                 style={{
                   background:
                     "linear-gradient(135deg, #ff3131 0%, #d42020 100%)",
@@ -417,7 +417,7 @@ export default function Header() {
                     <Link
                       href="/contact"
                       onClick={closeMobileMenu}
-                      className="w-full flex items-center justify-center px-6 py-3 border border-[#e5e7eb] text-[#111827] font-semibold hover:border-[#111827] hover:bg-[#f9fafb] transition-all text-sm gap-2 rounded-[6px]"
+                      className="w-full flex items-center justify-center px-6 py-3 border border-[#e5e7eb] text-[#111827] font-semibold hover:border-[#111827] hover:bg-[#f9fafb] transition-all text-sm gap-2 rounded-md"
                     >
                       <Phone className="w-4 h-4" />
                       Contact
@@ -433,7 +433,7 @@ export default function Header() {
                     <Link
                       href="/#demarrer"
                       onClick={closeMobileMenu}
-                      className="w-full flex items-center justify-center px-6 py-3 text-white font-bold text-sm gap-2 rounded-[6px] shadow-[0_10px_20px_-5px_rgba(255,49,49,0.4)]"
+                      className="w-full flex items-center justify-center px-6 py-3 text-white font-bold text-sm gap-2 rounded-md shadow-[0_10px_20px_-5px_rgba(255,49,49,0.4)]"
                       style={{
                         background:
                           "linear-gradient(135deg, #ff3131 0%, #d42020 100%)",
