@@ -42,7 +42,7 @@ const SERVICES: Service[] = [
 ];
 
 const NAV_LINKS: NavLink[] = [
-  { title: "Comment ça marche ?", href: "/#comment-ca-marche" },
+  { title: "Comment ça marche ?", href: "/comment-ca-marche" },
   { title: "Réalisations", href: "/#realisations" },
   { title: "Tarifs", href: "/#tarifs" },
 ];
@@ -165,7 +165,11 @@ export default function Header() {
         <div className="flex justify-between items-center h-16">
           {/* ── Logo ─────────────────────────────────────────────────────── */}
 
-          <div className="flex items-center">
+          <Link
+            href="/"
+            className="flex items-center hover:opacity-80 transition-opacity"
+          >
+            {" "}
             <Image
               src="/struct-a/logont.jpeg"
               alt="Logo STRUCT-A"
@@ -174,7 +178,7 @@ export default function Header() {
               priority
               className="h-10 w-auto object-contain"
             />
-          </div>
+          </Link>
 
           {/* ── Hamburger (mobile/tablette) ───────────────────────────────── */}
           <div className="lg:hidden absolute left-1/2 -translate-x-1/2">
