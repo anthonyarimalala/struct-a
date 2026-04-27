@@ -32,13 +32,9 @@ interface Service extends NavLink {
 // ─── Données ──────────────────────────────────────────────────────────────────
 
 const SERVICES: Service[] = [
-  { title: "Conception de Plans", href: "/#conception", icon: PenTool },
-  { title: "Permis de Construire", href: "/#permis", icon: FileText },
-  {
-    title: "Déclaration Préalable",
-    href: "/#declaration",
-    icon: ClipboardCheck,
-  },
+  { title: "Conception de Plans", href: "/services#conception", icon: PenTool },
+  { title: "Permis de Construire", href: "/services#permis", icon: FileText },
+  { title: "Déclaration Préalable", href: "/services#declaration", icon: ClipboardCheck },
 ];
 
 const NAV_LINKS: NavLink[] = [
