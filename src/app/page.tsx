@@ -191,10 +191,10 @@ export default function HomePage() {
                     Modélisation architecturale haute précision – Plans 2D & 3D
                     sur mesure.
                   </p>
-                  <div className="mt-4 flex items-center text-[#de1f24] text-sm font-medium">
+                  {/* <div className="mt-4 flex items-center text-[#de1f24] text-sm font-medium">
                     <span>Sur devis personnalisé</span>
                     <ArrowRight className="w-4 h-4 ml-1 group-hover:translate-x-1 transition-transform" />
-                  </div>
+                  </div> */}
                 </div>
               </div>
 

@@ -43,10 +43,10 @@ const LinkedinIcon = () => (
 // ─── Données ──────────────────────────────────────────────────────────────────
 
 const EXPLORER_LINKS = [
-  { title: "Nos Services", href: "/#conception" },
-  { title: "Comment ça marche ?", href: "/#comment-ca-marche" },
-  { title: "Réalisations", href: "/#realisations" },
-  { title: "Tarifs", href: "/#tarifs" },
+  { title: "Nos Services", href: "/services" },
+  { title: "Comment ça marche ?", href: "/comment-ca-marche" },
+  { title: "Réalisations", href: "/realisations" },
+  { title: "Tarifs", href: "/tarifs" },
 ];
 
 const CONTACT_INFO = [
@@ -85,7 +85,7 @@ export default function Footer() {
           <div className="space-y-6 max-w-sm">
             <Link href="/">
               <Image
-                src="/struct-a/logont.jpeg"
+                src="/struct-a/logo_w.png"
                 alt="Logo"
                 width={165} // Largeur fixe (ajustez selon vos besoins)
                 height={48} // Hauteur fixe (maintient le ratio 165/48 ≈ 3.44)

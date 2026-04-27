@@ -1,164 +1,145 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { motion, useInView } from "framer-motion";
+import { useRef } from "react";
 import { 
   PenTool, 
   Ruler, 
   Layout, 
   Layers, 
-  ZoomIn,
+  ZoomIn, 
+  HeartHandshake,
   ArrowRight,
   CheckCircle2
 } from "lucide-react";
 import Link from "next/link";
 
-const CONCEPTION_FEATURES = [
-  "Plans 2D complets (cotes, surfaces, légendes)",
+const BENEFITS = [
+  { icon: Ruler, title: "Précision", desc: "Plans conformes aux normes" },
+  { icon: Layout, title: "Lisibilité", desc: "Documents clairs" },
+  { icon: Layers, title: "Sur mesure", desc: "Adapté à votre projet" },
+  { icon: ZoomIn, title: "Visualisation", desc: "Rendu 3D inclus" }
+];
+
+const FEATURES = [
+  "Plans 2D complets cotés",
   "Plan de situation et de masse",
-  "Plan des façades et toitures",
-  "Plan de coupe et détails techniques",
-  "Modélisation 3D en option",
-  "Modifications illimitées pendant 30 jours"
+  "Façades et toitures détaillées",
+  "Modélisation 3D photoréaliste"
 ];
-
-const CONCEPTION_BENEFICES = [
-  {
-    title: "Précision",
-    description: "Des plans millimétrés conformes aux normes",
-    icon: Ruler
-  },
-  {
-    title: "Clarté",
-    description: "Documents faciles à lire et à comprendre",
-    icon: Layout
-  },
-  {
-    title: "Personnalisation",
-    description: "Adaptés à vos besoins spécifiques",
-    icon: Layers
-  },
-  {
-    title: "Visibilité",
-    description: "Rendus 3D pour visualiser votre projet",
-    icon: ZoomIn
-  }
-];
-
-const itemVariants = {
-  hidden: { opacity: 0, y: 20 },
-  visible: { opacity: 1, y: 0, transition: { duration: 0.5 } }
-};
 
 export default function Conception() {
+  const ref = useRef(null);
+  const isInView = useInView(ref, { once: true, margin: "-100px" });
+
   return (
-    <section className="py-24 bg-white">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* En-tête */}
+    <section id="conception" ref={ref} className="relative py-24 overflow-hidden">
+      {/* Background LÉGER - comme le doré pour déclaration et bleu pour permis */}
+      <div className="absolute inset-0 bg-linear-to-br from-white via-[#fef2f2] to-white" />
+      <div className="absolute top-20 left-0 w-96 h-96 bg-[#de1f24]/5 rounded-full blur-3xl" />
+      <div className="absolute bottom-40 right-0 w-80 h-80 bg-[#C6A96B]/5 rounded-full blur-3xl" />
+      
+      <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        {/* Badge - style cohérent avec les autres services */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          className="text-center mb-16"
+          animate={isInView ? { opacity: 1, y: 0 } : {}}
+          className="text-center mb-12"
         >
-          <div className="inline-flex items-center justify-center w-20 h-20 bg-[#F6EDE4] rounded-2xl shadow-lg mb-6">
-            <PenTool className="w-10 h-10 text-[#de1f24]" />
-          </div>
-          <h2 className="text-3xl md:text-4xl font-bold text-[#130e0f] mb-4">
-            Conception de plans
-          </h2>
-          <p className="text-lg text-gray-600 max-w-2xl mx-auto">
-            Des plans professionnels et détaillés pour concrétiser votre projet architectural
-          </p>
+          <span className="inline-flex items-center gap-2 px-4 py-2 bg-[#de1f24]/10 text-[#de1f24] rounded-full text-sm font-semibold">
+            <PenTool className="w-4 h-4" />
+            Service 01 · Conception
+          </span>
         </motion.div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
-          {/* Colonne gauche */}
+        <div className="grid lg:grid-cols-2 gap-12 items-center">
+          {/* Gauche - Image/Visuel */}
           <motion.div
-            variants={itemVariants}
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true }}
-            className="space-y-6"
+            initial={{ opacity: 0, x: -30 }}
+            animate={isInView ? { opacity: 1, x: 0 } : {}}
+            transition={{ delay: 0.2 }}
+            className="relative order-2 lg:order-1"
           >
-            <div className="bg-[#F6EDE4]/30 rounded-2xl p-8">
-              <h3 className="text-2xl font-bold text-[#130e0f] mb-4">
-                Des plans sur mesure
-              </h3>
-              <p className="text-gray-700 mb-6 leading-relaxed">
-                Que vous construisiez, rénoviez ou agrandissiez, nous réalisons des plans détaillés 
-                et conformes aux normes d&apos;urbanisme. Notre expertise vous garantit des documents 
-                précis qui faciliteront vos démarches administratives.
-              </p>
-              <div className="bg-white rounded-xl p-4 mb-6">
-                <p className="text-sm text-gray-600 italic">
-                  ✨ À partir de 80€ HT pour la modélisation 3D
+            <div className="relative rounded-3xl overflow-hidden shadow-2xl">
+              <div className="bg-[#de1f24] p-12 text-center">
+                <PenTool className="w-24 h-24 text-white/80 mx-auto mb-6" />
+                <h3 className="text-3xl font-bold text-white mb-2">
+                  Conception de plans
+                </h3>
+                <p className="text-white/80">
+                  Du dessin à la réalité
                 </p>
               </div>
-              <Link
-                href="/contact"
-                className="inline-flex items-center px-6 py-3 bg-[#de1f24] text-[#fdfdfd] rounded-full font-semibold hover:bg-[#de1f24]/90 transition-all transform hover:scale-105"
-              >
-                Demander un devis
-                <ArrowRight className="ml-2 w-4 h-4" />
-              </Link>
             </div>
-
-            <div className="bg-[#F6EDE4]/20 rounded-2xl p-8">
-              <h4 className="font-semibold text-[#130e0f] mb-4 text-lg">
-                Ce que comprend la prestation :
-              </h4>
-              <ul className="space-y-3">
-                {CONCEPTION_FEATURES.map((feature, idx) => (
-                  <li key={idx} className="flex items-start gap-2 text-gray-700">
-                    <CheckCircle2 className="w-5 h-5 text-[#C6A96B] mt-0.5 flex-shrink-0" />
-                    {feature}
-                  </li>
-                ))}
-              </ul>
+            
+            {/* Carte flottante - version "timeline" comme permis */}
+            <div className="absolute -bottom-6 -left-6 bg-white rounded-2xl p-4 shadow-xl">
+              <div className="flex items-baseline gap-1">
+                <span className="text-2xl font-bold text-[#de1f24]">80€</span>
+                <span className="text-gray-500 text-sm">/HT</span>
+              </div>
+              <p className="text-xs text-gray-500">À partir de</p>
             </div>
           </motion.div>
 
-          {/* Colonne droite */}
+          {/* Droite - Contenu */}
           <motion.div
-            variants={itemVariants}
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true }}
-            className="space-y-6"
+            initial={{ opacity: 0, x: 30 }}
+            animate={isInView ? { opacity: 1, x: 0 } : {}}
+            transition={{ delay: 0.3 }}
+            className="space-y-6 order-1 lg:order-2"
           >
-            <h3 className="text-xl font-bold text-[#130e0f] mb-4">
-              Pourquoi choisir nos plans ?
-            </h3>
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              {CONCEPTION_BENEFICES.map((benefice, idx) => (
-                <div
-                  key={idx}
-                  className="bg-white border border-[#C6A96B]/20 rounded-xl p-4 hover:shadow-md transition-shadow"
-                >
-                  <div className="w-10 h-10 bg-[#F6EDE4] rounded-lg flex items-center justify-center mb-3">
-                    <benefice.icon className="w-5 h-5 text-[#de1f24]" />
+            <h2 className="text-4xl md:text-5xl font-bold text-[#130e0f]">
+              Des plans qui <span className="text-[#de1f24]">vous ressemblent</span>
+            </h2>
+            
+            <p className="text-gray-600 leading-relaxed">
+              Transformez vos idées en documents techniques précis. 
+              Que vous construisiez ou rénoviez, bénéficiez de plans 
+              professionnels parfaitement adaptés à votre projet.
+            </p>
+
+            {/* Grille bénéfices - comme les puces dans permis */}
+            <div className="grid grid-cols-2 gap-4">
+              {BENEFITS.map((benefit, idx) => (
+                <div key={idx} className="flex items-start gap-3">
+                  <div className="w-8 h-8 bg-[#de1f24]/10 rounded-lg flex items-center justify-center shrink-0">
+                    <benefit.icon className="w-4 h-4 text-[#de1f24]" />
                   </div>
-                  <h4 className="font-semibold text-[#130e0f] mb-1">
-                    {benefice.title}
-                  </h4>
-                  <p className="text-sm text-gray-600">
-                    {benefice.description}
-                  </p>
+                  <div>
+                    <div className="font-semibold text-[#130e0f] text-sm">{benefit.title}</div>
+                    <div className="text-xs text-gray-500">{benefit.desc}</div>
+                  </div>
                 </div>
               ))}
             </div>
 
-            <div className="bg-[#F6EDE4]/20 rounded-2xl p-6 border border-[#C6A96B]/30">
-              <h4 className="font-semibold text-[#130e0f] mb-3">
-                💡 Pour quels projets ?
-              </h4>
-              <ul className="space-y-2 text-gray-700">
-                <li>• Maison individuelle</li>
-                <li>• Extension et surélévation</li>
-                <li>• Rénovation intérieure</li>
-                <li>• Aménagement de combles</li>
-                <li>• Création de véranda</li>
-              </ul>
+            {/* Features avec CheckCircle */}
+            <div className="border-t border-gray-100 pt-6">
+              <div className="grid grid-cols-2 gap-3 mb-6">
+                {FEATURES.map((feature, idx) => (
+                  <div key={idx} className="flex items-center gap-2 text-sm text-gray-600">
+                    <CheckCircle2 className="w-4 h-4 text-[#de1f24]" />
+                    <span>{feature}</span>
+                  </div>
+                ))}
+              </div>
+              
+              <Link
+                href="/contact"
+                className="inline-flex items-center justify-center gap-2 w-full px-6 py-3 bg-[#de1f24] text-white rounded-xl font-semibold hover:bg-[#de1f24]/90 transition-all group"
+              >
+                Demander un devis
+                <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+              </Link>
+            </div>
+
+            {/* Petit message d'accompagnement - comme l'alerte architecte dans permis */}
+            <div className="flex items-center gap-3 p-3 bg-[#C6A96B]/10 rounded-xl">
+              <HeartHandshake className="w-5 h-5 text-[#C6A96B] shrink-0" />
+              <p className="text-xs text-gray-600">
+                <span className="font-semibold">Projet complexe ?</span> Nous adaptons nos plans à vos contraintes techniques et budgétaires.
+              </p>
             </div>
           </motion.div>
         </div>

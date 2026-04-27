@@ -33,8 +33,8 @@ interface Service extends NavLink {
 
 const SERVICES: Service[] = [
   { title: "Conception de Plans", href: "/services#conception", icon: PenTool },
-  { title: "Permis de Construire", href: "/services#permis", icon: FileText },
   { title: "Déclaration Préalable", href: "/services#declaration", icon: ClipboardCheck },
+  { title: "Permis de Construire", href: "/services#permis", icon: FileText },
 ];
 
 const NAV_LINKS: NavLink[] = [
@@ -167,12 +167,12 @@ export default function Header() {
           >
             {" "}
             <Image
-              src="/struct-a/logont.jpeg"
+              src="/struct-a/logo_b.png"
               alt="Logo STRUCT-A"
               width={165}
               height={48}
               priority
-              className="h-10 w-auto object-contain"
+              className="h-12 w-auto object-contain"
             />
           </Link>
 
