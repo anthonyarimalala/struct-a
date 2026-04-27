@@ -48,7 +48,7 @@ export default function HomePage() {
         {/* Image d'arrière-plan (inchangée) */}
         <div className="absolute inset-0 -z-10">
           <Image
-            src="https://images.pexels.com/photos/7642124/pexels-photo-7642124.jpeg"
+            src="/struct-a/hero/hero.png"
             alt="Projet architectural moderne"
             fill
             priority

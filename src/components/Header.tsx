@@ -43,8 +43,8 @@ const SERVICES: Service[] = [
 
 const NAV_LINKS: NavLink[] = [
   { title: "Comment ça marche ?", href: "/comment-ca-marche" },
-  { title: "Réalisations", href: "/#realisations" },
-  { title: "Tarifs", href: "/#tarifs" },
+  { title: "Réalisations", href: "/realisations" },
+  { title: "Tarifs", href: "/tarifs" },
 ];
 
 // ─── Variants Framer Motion ───────────────────────────────────────────────────
@@ -306,7 +306,7 @@ export default function Header() {
 
             <motion.div whileHover={{ scale: 1.02 }} whileTap={{ scale: 0.98 }}>
               <Link
-                href="/#demarrer"
+                href="/demarrer"
                 className="px-4 sm:px-7 py-2.5 text-white font-bold text-sm transition-all flex items-center gap-2 rounded-md shadow-[0_10px_20px_-5px_rgba(255,49,49,0.4)]"
                 style={{
                   background:
