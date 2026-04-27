@@ -1,6 +1,6 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { motion, Variants } from "framer-motion";
 import Image from "next/image";
 import { MapPin, Ruler, ImageIcon } from "lucide-react";
 
@@ -65,7 +65,7 @@ const PROJECTS = [
 ];
 
 // Animation de la carte au chargement
-const cardVariants = {
+const cardVariants: Variants = {
   hidden: { opacity: 0, y: 20 },
   visible: { opacity: 1, y: 0, transition: { duration: 0.5, ease: "easeOut" } },
 };
@@ -74,7 +74,7 @@ export default function RealisationsPage() {
   return (
     <main className="relative min-h-screen bg-white overflow-hidden font-sans text-gray-900">
       {/* Fond subtil en haut */}
-      <div className="absolute top-0 left-0 w-full h-64 bg-gradient-to-b from-[#F6EDE4]/30 to-transparent pointer-events-none" />
+      <div className="absolute top-0 left-0 w-full h-64 bg-linear-to-b from-[#F6EDE4]/30 to-transparent pointer-events-none" />
 
       <div className="relative max-w-6xl mx-auto py-16 px-4 sm:px-6 lg:px-8">
         {/* En-tête */}
@@ -167,7 +167,7 @@ export default function RealisationsPage() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.5, delay: 0.2 }}
-          className="mt-20 text-center bg-gradient-to-r from-[#F6EDE4]/50 to-[#F6EDE4]/30 rounded-3xl p-8 md:p-12 border border-[#F6EDE4]"
+          className="mt-20 text-center bg-linear-to-r from-[#F6EDE4]/50 to-[#F6EDE4]/30 rounded-3xl p-8 md:p-12 border border-[#F6EDE4]"
         >
           <h2 className="text-2xl md:text-3xl font-bold text-[#0F1C2E] mb-4">
             Vous avez un projet ?

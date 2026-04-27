@@ -13,6 +13,7 @@ import {
   Home,
   Ruler,
 } from "lucide-react";
+import Link from "next/link";
 
 // Variantes d’animation réutilisables
 const fadeUp = {
@@ -64,7 +65,7 @@ export default function DemarrerProjetPage() {
   return (
     <main className="relative min-h-screen bg-white overflow-hidden font-sans text-gray-900">
       {/* Fond décoratif */}
-      <div className="absolute top-0 left-0 w-full h-64 bg-gradient-to-b from-[#F6EDE4]/30 to-transparent pointer-events-none" />
+      <div className="absolute top-0 left-0 w-full h-64 bg-linear-to-b from-[#F6EDE4]/30 to-transparent pointer-events-none" />
 
       <div className="relative max-w-3xl mx-auto py-16 px-4 sm:px-6 lg:px-8">
         {/* En-tête */}
@@ -280,7 +281,7 @@ export default function DemarrerProjetPage() {
                   className="mt-1 accent-[#C6A96B]"
                 />
                 <label htmlFor="consent" className="text-sm text-gray-600">
-                  J'accepte que mes données soient utilisées pour me recontacter dans le cadre de ce projet.{" "}
+                  J&apos;accepte que mes données soient utilisées pour me recontacter dans le cadre de ce projet.{" "}
                   <a href="/confidentialite" className="underline text-[#C6A96B] hover:text-[#0F1C2E]">
                     Politique de confidentialité
                   </a>
@@ -316,12 +317,12 @@ export default function DemarrerProjetPage() {
             <p className="text-gray-600 max-w-md mx-auto mb-6">
               Nous analysons vos informations et reviendrons vers vous dans les 24 heures ouvrées avec une proposition personnalisée.
             </p>
-            <a
+            <Link
               href="/"
               className="inline-block px-6 py-3 rounded-full bg-white border border-[#C6A96B] text-[#0F1C2E] font-medium hover:bg-[#F6EDE4]/20 transition-colors"
             >
-              Retour à l'accueil
-            </a>
+              Retour à l&apos;accueil
+            </Link>
           </motion.div>
         )}
       </div>

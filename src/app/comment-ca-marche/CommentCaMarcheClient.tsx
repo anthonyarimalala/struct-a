@@ -1,6 +1,6 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { motion, Variants } from "framer-motion";
 import {
   FileText,
   Search,
@@ -68,7 +68,7 @@ const containerVariants = {
   },
 };
 
-const itemVariants = {
+const itemVariants : Variants = {
   hidden: { opacity: 0, y: 20 },
   show: {
     opacity: 1,
@@ -81,7 +81,7 @@ export default function CommentCaMarchePage() {
   return (
     <main className="relative min-h-screen bg-white overflow-hidden font-sans text-gray-900">
       {/* Décor discret en haut */}
-      <div className="absolute top-0 left-0 w-full h-64 bg-gradient-to-b from-[#F6EDE4]/40 to-transparent pointer-events-none" />
+      <div className="absolute top-0 left-0 w-full h-64 bg-linear-to-b from-[#F6EDE4]/40 to-transparent pointer-events-none" />
 
       <div className="relative max-w-4xl mx-auto py-16 px-4 sm:px-6 lg:px-8">
         {/* Header */}
@@ -117,7 +117,7 @@ export default function CommentCaMarchePage() {
               className="relative flex items-start gap-6 md:gap-10"
             >
               {/* Cercle numéroté */}
-              <div className="relative z-10 flex-shrink-0 w-10 h-10 md:w-12 md:h-12 rounded-full bg-white border-2 border-[#C6A96B] flex items-center justify-center shadow-sm">
+              <div className="relative z-10 shrink-0 w-10 h-10 md:w-12 md:h-12 rounded-full bg-white border-2 border-[#C6A96B] flex items-center justify-center shadow-sm">
                 <span className="text-[#C6A96B] font-bold text-sm md:text-base">
                   {step.id}
                 </span>
@@ -150,7 +150,7 @@ export default function CommentCaMarchePage() {
         </motion.div>
 
         {/* FAQ améliorée */}
-        <section className="bg-gradient-to-br from-[#F6EDE4]/50 to-[#F6EDE4]/30 rounded-3xl p-6 md:p-10 border border-[#F6EDE4]">
+        <section className="bg-linear-to-br from-[#F6EDE4]/50 to-[#F6EDE4]/30 rounded-3xl p-6 md:p-10 border border-[#F6EDE4]">
           <h2 className="text-2xl md:text-3xl font-bold text-[#0F1C2E] mb-8">
             Questions légales fréquentes
           </h2>
@@ -161,7 +161,7 @@ export default function CommentCaMarchePage() {
                 className="border-b border-[#C6A96B]/20 last:border-0 py-5"
               >
                 <div className="flex items-start gap-3">
-                  <ChevronDown className="w-5 h-5 text-[#de1f24] mt-0.5 flex-shrink-0" />
+                  <ChevronDown className="w-5 h-5 text-[#de1f24] mt-0.5 shrink-0" />
                   <div>
                     <h4 className="font-semibold text-[#130e0f] mb-2">
                       {item.q}

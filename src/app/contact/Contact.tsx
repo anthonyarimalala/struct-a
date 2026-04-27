@@ -39,7 +39,7 @@ export default function ContactPage() {
   return (
     <main className="relative min-h-screen bg-white overflow-hidden font-sans text-gray-900">
       {/* Fond discret */}
-      <div className="absolute top-0 left-0 w-full h-64 bg-gradient-to-b from-[#F6EDE4]/30 to-transparent pointer-events-none" />
+      <div className="absolute top-0 left-0 w-full h-64 bg-linear-to-b from-[#F6EDE4]/30 to-transparent pointer-events-none" />
 
       <div className="relative max-w-6xl mx-auto py-16 px-4 sm:px-6 lg:px-8">
         {/* En-tête */}
@@ -209,13 +209,13 @@ export default function ContactPage() {
 
             {/* Adresse */}
             <motion.div variants={fadeUp} className="flex items-start gap-4">
-              <div className="p-2 rounded-full bg-[#F6EDE4] flex-shrink-0">
+              <div className="p-2 rounded-full bg-[#F6EDE4] shrink-0">
                 <MapPin className="w-5 h-5 text-[#C6A96B]" />
               </div>
               <div>
                 <h3 className="font-semibold text-[#0F1C2E] text-sm">Adresse</h3>
                 <p className="text-gray-600 text-sm mt-1">
-                  123 rue de l'Urbanisme<br />
+                  123 rue de l&apos;Urbanisme<br />
                   75000 Paris, France
                 </p>
               </div>
@@ -223,7 +223,7 @@ export default function ContactPage() {
 
             {/* Téléphone */}
             <motion.div variants={fadeUp} className="flex items-start gap-4">
-              <div className="p-2 rounded-full bg-[#F6EDE4] flex-shrink-0">
+              <div className="p-2 rounded-full bg-[#F6EDE4] shrink-0">
                 <Phone className="w-5 h-5 text-[#C6A96B]" />
               </div>
               <div>
@@ -236,7 +236,7 @@ export default function ContactPage() {
 
             {/* Email */}
             <motion.div variants={fadeUp} className="flex items-start gap-4">
-              <div className="p-2 rounded-full bg-[#F6EDE4] flex-shrink-0">
+              <div className="p-2 rounded-full bg-[#F6EDE4] shrink-0">
                 <Mail className="w-5 h-5 text-[#C6A96B]" />
               </div>
               <div>
