@@ -87,8 +87,8 @@ export default function Footer() {
               <Image
                 src="/struct-a/logo_w.png"
                 alt="Logo"
-                width={165} // Largeur fixe (ajustez selon vos besoins)
-                height={48} // Hauteur fixe (maintient le ratio 165/48 ≈ 3.44)
+                width={1455} // Largeur fixe (ajustez selon vos besoins)
+                height={485} // Hauteur fixe (maintient le ratio 165/48 ≈ 3.44)
                 priority // Ajouté pour charger le logo immédiatement
                 className="object-contain"
               />

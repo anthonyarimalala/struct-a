@@ -169,8 +169,8 @@ export default function Header() {
             <Image
               src="/struct-a/logo_b.png"
               alt="Logo STRUCT-A"
-              width={165}
-              height={48}
+              width={1275}
+              height={425}
               priority
               className="h-12 w-auto object-contain"
             />

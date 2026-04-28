@@ -48,7 +48,7 @@ export default function HomePage() {
         {/* Image d'arrière-plan (inchangée) */}
         <div className="absolute inset-0 -z-10">
           <Image
-            src="/struct-a/hero/compressed/hero.png"
+            src="/struct-a/hero/hero.png"
             alt="Projet architectural moderne"
             fill
             priority
@@ -129,15 +129,15 @@ export default function HomePage() {
                 <span className="font-bold text-[#de1f24]">STRUCT-A</span> est
                 une société spécialisée dans la conception de plans
                 architecturaux, la constitution de dossiers administratifs
-                d&apos;urbanisme et l&apos;accompagnement complet pour l&apos;obtention des
-                autorisations.
+                d&apos;urbanisme et l&apos;accompagnement complet pour
+                l&apos;obtention des autorisations.
               </p>
               <p className="text-lg leading-relaxed">
-                Notre équipe technique dispose d&apos;une solide expérience dans tous
-                types de bâtiments et travaux publics. Les compétences
+                Notre équipe technique dispose d&apos;une solide expérience dans
+                tous types de bâtiments et travaux publics. Les compétences
                 techniques, le savoir-faire opérationnel ainsi que les
-                références acquises constituent aujourd&apos;hui le socle d&apos;expertise
-                de STRUCT-A.
+                références acquises constituent aujourd&apos;hui le socle
+                d&apos;expertise de STRUCT-A.
               </p>
             </div>
           </div>
@@ -191,10 +191,10 @@ export default function HomePage() {
                     Modélisation architecturale haute précision – Plans 2D & 3D
                     sur mesure.
                   </p>
-                  {/* <div className="mt-4 flex items-center text-[#de1f24] text-sm font-medium">
+                  <div className="mt-4 flex items-center text-[#de1f24] text-sm font-medium">
                     <span>Sur devis personnalisé</span>
                     <ArrowRight className="w-4 h-4 ml-1 group-hover:translate-x-1 transition-transform" />
-                  </div> */}
+                  </div>
                 </div>
               </div>
 
