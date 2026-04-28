@@ -10,7 +10,8 @@ import {
   Waves,
   Clock,
   ArrowRight,
-  CheckCircle2
+  CheckCircle2,
+  ClipboardCheck
 } from "lucide-react";
 import Link from "next/link";
 
@@ -47,8 +48,8 @@ export default function DeclarationPrealable() {
           className="text-center mb-12"
         >
           <span className="inline-flex items-center gap-2 px-4 py-2 bg-[#C6A96B]/10 text-[#C6A96B] rounded-full text-sm font-semibold">
-            <FileText className="w-4 h-4" />
-            Service 02
+            <ClipboardCheck className="w-4 h-4" />
+            Service 03
           </span>
         </motion.div>
 
@@ -65,8 +66,8 @@ export default function DeclarationPrealable() {
             </h2>
             
             <p className="text-gray-600 leading-relaxed">
-              La solution rapide pour vos petits travaux. Idéal pour garage, 
-              piscine, clôture ou extension jusqu&apos;à 40m² sans permis de construire.
+              La solution rapide pour vos petits travaux. Idéal pour extensions, 
+              façades ou aménagements jusqu&apos;à 40m² sans permis de construire.
             </p>
 
             <div className="flex flex-wrap gap-2">

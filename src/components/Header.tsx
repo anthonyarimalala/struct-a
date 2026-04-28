@@ -16,6 +16,8 @@ import {
   Rocket,
   PenTool,
   Phone,
+  Box,  // Alternative plus "3D"
+  // Vous pouvez aussi utiliser: Layers, Grid, etc.
 } from "lucide-react";
 
 // ─── Types ────────────────────────────────────────────────────────────────────
@@ -32,6 +34,7 @@ interface Service extends NavLink {
 // ─── Données ──────────────────────────────────────────────────────────────────
 
 const SERVICES: Service[] = [
+  { title: "Modélisation 3D", href: "/services#modelisation", icon: Box }, // Changé de PenTool à Box
   { title: "Conception de Plans", href: "/services#conception", icon: PenTool },
   { title: "Déclaration Préalable", href: "/services#declaration", icon: ClipboardCheck },
   { title: "Permis de Construire", href: "/services#permis", icon: FileText },

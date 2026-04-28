@@ -12,15 +12,9 @@ import {
 } from "lucide-react";
 import Link from "next/link";
 
-const STEPS = [
-  { step: "01", title: "Analyse du projet" },
-  { step: "02", title: "Conception des plans" },
-  { step: "03", title: "Assemblage du dossier" },
-  { step: "04", title: "Dépôt en mairie" }
-];
 
 const FEATURES = [
-  "Cerfa n°13406*07",
+  "Maison individuelle ou extension",
   "Plan de situation et de masse",
   "Plan des façades et coupe",
   "Notice descriptive complète",
@@ -72,19 +66,7 @@ export default function Permis() {
               </div>
             </div>
 
-            {/* Timeline simplifiée */}
-            <div className="absolute -bottom-6 -right-6 bg-white rounded-2xl p-5 shadow-xl min-w-50">
-              <div className="space-y-3">
-                {STEPS.map((step, idx) => (
-                  <div key={idx} className="flex items-center gap-3">
-                    <div className="w-6 h-6 bg-[#0F1C2E] rounded-full flex items-center justify-center">
-                      <span className="text-white text-[10px] font-bold">{step.step}</span>
-                    </div>
-                    <span className="text-xs text-gray-600">{step.title}</span>
-                  </div>
-                ))}
-              </div>
-            </div>
+            
           </motion.div>
 
           {/* Droite - Contenu */}

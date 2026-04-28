@@ -5,6 +5,7 @@ import { ChevronRight } from "lucide-react";
 import Conception from "./components/Conception";
 import DeclarationPrealable from "./components/DeclarationPrealable";
 import Permis from "./components/Permis";
+import Modelisation from "./components/Modelisation";
 
 export default function ServicesPage() {
 
@@ -47,6 +48,7 @@ export default function ServicesPage() {
 </section>
 
       {/* Services avec sections distinctes visuellement */}
+      <Modelisation />
       <Conception />
       <DeclarationPrealable />
       <Permis />
