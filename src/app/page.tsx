@@ -52,7 +52,8 @@ export default function HomePage() {
             alt="Projet architectural moderne"
             fill
             priority
-            className="object-cover"
+            fetchPriority="high"
+            className="object-cover object-center transition-opacity duration-300"
             sizes="100vw"
           />
         </div>
