@@ -41,7 +41,7 @@ const SERVICES: Service[] = [
 ];
 
 const NAV_LINKS: NavLink[] = [
-  { title: "Comment ça marche ?", href: "/comment-ca-marche" },
+  { title: "Méthode", href: "/methode" },
   { title: "Réalisations", href: "/realisations" },
   { title: "Tarifs", href: "/tarifs" },
 ];
@@ -293,7 +293,7 @@ export default function Header() {
 
           {/* ── Boutons CTA ──────────────────────────────────────────────── */}
           <div className="flex items-center space-x-3 sm:space-x-4">
-            <motion.div whileHover={{ scale: 1.02 }} whileTap={{ scale: 0.98 }}>
+            {/* <motion.div whileHover={{ scale: 1.02 }} whileTap={{ scale: 0.98 }}>
               <Link
                 href="/contact"
                 className="px-3 sm:px-6 py-2.5 border border-[#e5e7eb] text-[#111827] font-semibold hover:border-[#111827] hover:bg-[#f9fafb] transition-all text-sm flex items-center gap-2 rounded-md"
@@ -301,7 +301,7 @@ export default function Header() {
                 <Phone className="w-4 h-4" />
                 <span className="hidden sm:inline">Contact</span>
               </Link>
-            </motion.div>
+            </motion.div> */}
 
             <motion.div whileHover={{ scale: 1.02 }} whileTap={{ scale: 0.98 }}>
               <Link
