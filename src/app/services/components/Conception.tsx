@@ -73,21 +73,12 @@ export default function Conception() {
                   Conception de <span className="font-bold">plans</span>
                 </h3>
                 <p className="text-white/50 font-serif italic text-lg">
-                  Des bases claires pour construire sereinement
+                À partir de 150€ HT
                 </p>
               </div>
             </div>
 
-            {/* Carte flottante Prix - Accent Doré */}
-            <div className="absolute -bottom-6 -left-6 bg-white border border-[#C6A96B]/20 rounded-2xl p-5 shadow-2xl">
-              <div className="flex items-baseline gap-1">
-                <span className="text-2xl font-bold text-[#0F1C2E]">150€</span>
-                <span className="text-gray-400 text-sm font-medium">/HT</span>
-              </div>
-              <p className="text-[10px] uppercase tracking-widest font-bold text-[#C6A96B]">
-                À partir de
-              </p>
-            </div>
+            
           </motion.div>
 
           {/* Droite - Contenu */}

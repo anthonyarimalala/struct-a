@@ -2,58 +2,38 @@ import type { Metadata } from "next";
 import DemarrerProjetPage from "./DemarrerProjet";
 
 export const metadata: Metadata = {
-  title: "Comment ça marche ? | Permis de Construire & Modélisation 3D",
-  description:
-    "Découvrez notre processus en 3 étapes : conception 3D sur mesure, constitution de vos dossiers d'urbanisme (PC/DP) et accompagnement jusqu'à l'obtention de votre permis de construire.",
+  title: 'Devis : Permis de Construire & Déclaration Préalable | Struct-A',
+  description: 'Prêt à lancer votre projet ? Remplissez notre formulaire en 2 minutes et recevez une proposition personnalisée sous 24h pour vos plans et dossiers d’urbanisme. Réponse rapide et devis sans engagement.',
   keywords: [
-    "permis de construire",
-    "déclaration préalable",
-    "modélisation 3D",
-    "architecte",
-    "urbanisme",
-    "PLU",
-    "dossier permis construire",
-    "extension maison",
-    "plan architectural",
+    'devis permis de construire',
+    'devis déclaration préalable',
+    'prix dossier urbanisme',
+    'chiffrage projet architecture',
+    'formulaire permis de construire',
+    'faire ma DP en ligne',
+    'Struct-A'
   ],
-  authors: [{ name: "Votre Agence" }],
-  creator: "Votre Agence",
   openGraph: {
-    title: "Comment ça marche ? | Permis de Construire & Modélisation 3D",
-    description:
-      "De la conception 3D à l'obtention de votre permis, nous gérons chaque étape de votre projet architectural.",
-    url: "https://votre-domaine.fr/comment-ca-marche",
-    siteName: "Votre Agence",
-    locale: "fr_FR",
-    type: "website",
+    title: 'Démarrez votre Projet avec Struct-A',
+    description: 'Obtenez un chiffrage précis pour vos démarches d’urbanisme. Remplissez le formulaire et laissez nos experts structurer votre projet.',
+    url: 'https://www.votre-domaine.fr/demarrer-mon-projet',
+    siteName: 'Struct-A',
+    locale: 'fr_FR',
+    type: 'website',
     images: [
       {
-        url: "https://votre-domaine.fr/og-comment-ca-marche.jpg",
+        url: '/og-contact.jpg',
         width: 1200,
         height: 630,
-        alt: "Processus en 3 étapes - Permis de construire et modélisation 3D",
+        alt: 'Formulaire de demande de devis Struct-A',
       },
     ],
   },
   twitter: {
-    card: "summary_large_image",
-    title: "Comment ça marche ? | Permis de Construire & Modélisation 3D",
-    description:
-      "De la conception 3D à l'obtention de votre permis, nous gérons chaque étape de votre projet architectural.",
-    images: ["https://votre-domaine.fr/og-comment-ca-marche.jpg"],
-  },
-  alternates: {
-    canonical: "https://votre-domaine.fr/comment-ca-marche",
-  },
-  robots: {
-    index: true,
-    follow: true,
-    googleBot: {
-      index: true,
-      follow: true,
-      "max-image-preview": "large",
-      "max-snippet": -1,
-    },
+    card: 'summary_large_image',
+    title: 'Struct-A | Votre devis d’urbanisme personnalisé',
+    description: 'Recevez une proposition adaptée à votre projet de construction ou extension sous 24h.',
+    images: ['/og-contact.jpg'],
   },
 };
 

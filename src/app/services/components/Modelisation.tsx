@@ -84,12 +84,7 @@ export default function Modelisation() {
             </div>
 
             <div className="bg-white rounded-2xl p-6 shadow-sm border border-[#C6A96B]/20">
-              <div className="flex justify-between items-center mb-4">
-                <span className="text-3xl font-bold text-[#C6A96B]">
-                  À partir de 80€
-                </span>
-                <span className="text-sm text-gray-500">selon complexité</span>
-              </div>
+              
 
               <div className="grid grid-cols-2 gap-3 mb-6">
                 {FEATURES.map((feature, idx) => (
@@ -129,7 +124,7 @@ export default function Modelisation() {
                 <h3 className="text-3xl font-bold text-white mb-2">
                   Modélisation 3D
                 </h3>
-                <p className="text-white/80">Rendu photoréaliste inclus</p>
+                <p className="text-white/80">À partir de 80€ - selon complexité du projet.</p>
               </div>
             </div>
 

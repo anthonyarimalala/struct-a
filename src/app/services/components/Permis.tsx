@@ -61,7 +61,7 @@ export default function Permis() {
                   Permis de Construire
                 </h3>
                 <p className="text-[#C6A96B]">
-                  Pour projets d&apos;envergure
+                  350€ (0-79 m²) • 400€ (80-149 m²)
                 </p>
               </div>
             </div>
@@ -84,17 +84,6 @@ export default function Permis() {
               Le sésame indispensable pour vos constructions neuves ou extensions 
               de plus de 40m². Un dossier complet et conforme au PLU.
             </p>
-
-            <div className="grid grid-cols-2 gap-4">
-              <div className="bg-[#0F1C2E] rounded-2xl p-4 text-white text-center">
-                <div className="text-2xl font-bold">350€</div>
-                <div className="text-xs text-[#C6A96B]">0-79 m²</div>
-              </div>
-              <div className="bg-[#0F1C2E]/10 rounded-2xl p-4 text-center">
-                <div className="text-2xl font-bold text-[#130e0f]">400€</div>
-                <div className="text-xs text-gray-500">80-149 m²</div>
-              </div>
-            </div>
 
             <div className="space-y-3">
               <h4 className="font-semibold text-[#130e0f] flex items-center gap-2">

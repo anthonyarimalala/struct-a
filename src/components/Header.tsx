@@ -42,9 +42,8 @@ const SERVICES: Service[] = [
 ];
 
 const NAV_LINKS: NavLink[] = [
-  { title: "Méthode", href: "/methode" },
   { title: "Réalisations", href: "/realisations" },
-  { title: "Tarifs", href: "/tarifs" },
+  // { title: "Tarifs", href: "/tarifs" },
 ];
 
 // ─── Variants Framer Motion ───────────────────────────────────────────────────
@@ -212,6 +211,10 @@ export default function Header() {
             className="hidden lg:flex items-center space-x-8"
             aria-label="Navigation principale"
           >
+            <Link key="/" href="/" className={NAV_LINK_CLASS}>
+                Accueil
+                <span className={UNDERLINE_CLASS} />
+              </Link>
             {/* Dropdown Services avec grille 2 colonnes et centrage automatique */}
             <div
               ref={desktopDropdownRef}
@@ -286,6 +289,7 @@ export default function Header() {
               </AnimatePresence>
             </div>
 
+            
             {/* Liens principaux */}
             {NAV_LINKS.map((link) => (
               <Link key={link.href} href={link.href} className={NAV_LINK_CLASS}>

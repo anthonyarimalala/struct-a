@@ -8,7 +8,6 @@ import {
   Trees, 
   Car, 
   Waves,
-  Clock,
   ArrowRight,
   CheckCircle2,
   ClipboardCheck
@@ -80,10 +79,7 @@ export default function DeclarationPrealable() {
             </div>
 
             <div className="bg-white rounded-2xl p-6 shadow-sm border border-[#C6A96B]/20">
-              <div className="flex justify-between items-center mb-4">
-                <span className="text-3xl font-bold text-[#C6A96B]">350€</span>
-                <span className="text-sm text-gray-500">0-39m²</span>
-              </div>
+             
               
               <div className="grid grid-cols-2 gap-3 mb-6">
                 {FEATURES.map((feature, idx) => (
@@ -118,17 +114,17 @@ export default function DeclarationPrealable() {
                   Déclaration Préalable
                 </h3>
                 <p className="text-white/80">
-                  Délai d&apos;instruction : 1 mois
+                350€ HT - 0 à 39m²
                 </p>
               </div>
             </div>
             
-            <div className="absolute -bottom-6 -left-6 bg-white rounded-2xl p-4 shadow-xl">
+            {/* <div className="absolute -bottom-6 -left-6 bg-white rounded-2xl p-4 shadow-xl">
               <div className="flex items-center gap-2">
                 <Clock className="w-5 h-5 text-[#C6A96B]" />
                 <span className="text-sm font-medium">Silence vaut accord</span>
               </div>
-            </div>
+            </div> */}
           </motion.div>
         </div>
       </div>

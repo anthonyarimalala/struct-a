@@ -299,7 +299,7 @@ export default function DemarrerProjetPage() {
                 Envoyer ma demande
               </button>
               <p className="mt-2 text-xs text-gray-400 text-center">
-                Réponse sous 24h ouvrées – Devis gratuit et sans engagement
+                Réponse sous 24h ouvrées 
               </p>
             </motion.div>
           </motion.form>

@@ -70,9 +70,9 @@ const itemVariants: Variants = {
   },
 };
 
-export default function MethodePage() {
+export default function CommentCaMarche() {
   return (
-    <main className="relative min-h-screen bg-white overflow-hidden font-sans text-gray-900">
+    <main id="comment-ca-marche" className="relative min-h-screen bg-white overflow-hidden font-sans text-gray-900">
       {/* Décor discret en haut */}
       <div className="absolute top-0 left-0 w-full h-64 bg-linear-to-b from-[#F6EDE4]/40 to-transparent pointer-events-none" />
 
@@ -85,7 +85,7 @@ export default function MethodePage() {
           className="text-center mb-16"
         >
           <h1 className="text-4xl md:text-5xl font-bold tracking-tight text-[#0F1C2E]">
-            Méthode
+            Comment ça marche ?
           </h1>
           <p className="mt-4 text-lg text-gray-500 max-w-xl mx-auto">
             Un processus simple, transparent et 100% à distance.
@@ -147,7 +147,7 @@ export default function MethodePage() {
         >
           <div className="inline-flex items-center gap-2 px-4 py-2 bg-[#F6EDE4] rounded-full">
             <span className="text-sm text-gray-700">
-              👉 Dépôt en mairie à votre initiative
+              Dépôt en mairie à votre initiative
             </span>
           </div>
         </motion.div>
@@ -164,7 +164,7 @@ export default function MethodePage() {
                 className="border-b border-[#C6A96B]/20 last:border-0 py-5"
               >
                 <div className="flex items-start gap-3">
-                  <ChevronDown className="w-5 h-5 text-[#de1f24] mt-0.5 shrink-0" />
+                  {/* <ChevronDown className="w-5 h-5 text-[#de1f24] mt-0.5 shrink-0" /> */}
                   <div>
                     <h4 className="font-semibold text-[#130e0f] mb-2">
                       {item.q}
