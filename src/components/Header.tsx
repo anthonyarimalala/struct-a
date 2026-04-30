@@ -16,8 +16,8 @@ import {
   Rocket,
   PenTool,
   Phone,
-  Box,  // Alternative plus "3D"
-  // Vous pouvez aussi utiliser: Layers, Grid, etc.
+  Box,
+  HelpCircle,
 } from "lucide-react";
 
 // ─── Types ────────────────────────────────────────────────────────────────────
@@ -34,10 +34,11 @@ interface Service extends NavLink {
 // ─── Données ──────────────────────────────────────────────────────────────────
 
 const SERVICES: Service[] = [
-  { title: "Modélisation 3D", href: "/services#modelisation", icon: Box }, // Changé de PenTool à Box
+  { title: "Modélisation 3D", href: "/services#modelisation", icon: Box },
   { title: "Conception de Plans", href: "/services#conception", icon: PenTool },
   { title: "Déclaration Préalable", href: "/services#declaration", icon: ClipboardCheck },
   { title: "Permis de Construire", href: "/services#permis", icon: FileText },
+  { title: "Comment ça marche?", href: "/services#comment-ca-marche", icon: HelpCircle },
 ];
 
 const NAV_LINKS: NavLink[] = [
@@ -48,7 +49,6 @@ const NAV_LINKS: NavLink[] = [
 
 // ─── Variants Framer Motion ───────────────────────────────────────────────────
 
-// Réutilisé pour le menu mobile ET le sous-menu services mobile
 const collapseVariants = {
   hidden: { opacity: 0, height: 0 },
   visible: {
@@ -121,10 +121,8 @@ export default function Header() {
   const [isScrolled, setIsScrolled] = useState(false);
   const { scrollY } = useScroll();
 
-  // Ferme le dropdown desktop si on clique en dehors
   const desktopDropdownRef = useRef<HTMLDivElement>(null);
 
-  // On surveille le défilement
   useMotionValueEvent(scrollY, "change", (latest) => {
     if (latest > 50) {
       setIsScrolled(true);
@@ -146,7 +144,6 @@ export default function Header() {
     return () => document.removeEventListener("mousedown", handleClickOutside);
   }, []);
 
-  // Ferme le menu mobile lors d'un changement de route (navigation)
   function closeMobileMenu() {
     setIsMobileMenuOpen(false);
     setIsMobileServicesOpen(false);
@@ -168,7 +165,6 @@ export default function Header() {
             href="/"
             className="flex items-center hover:opacity-80 transition-opacity"
           >
-            {" "}
             <Image
               src="/struct-a/logo_b.png"
               alt="Logo STRUCT-A"
@@ -216,7 +212,7 @@ export default function Header() {
             className="hidden lg:flex items-center space-x-8"
             aria-label="Navigation principale"
           >
-            {/* Dropdown Services */}
+            {/* Dropdown Services avec grille 2 colonnes et centrage automatique */}
             <div
               ref={desktopDropdownRef}
               className="relative py-5"
@@ -250,32 +246,40 @@ export default function Header() {
                     initial="hidden"
                     animate="visible"
                     exit="exit"
-                    className="absolute left-1/2 -translate-x-1/2 top-full w-80 bg-white border border-[#e5e7eb] shadow-[0_20px_40px_-12px_rgba(0,0,0,0.15)] rounded-2xl overflow-hidden p-2"
+                    className="absolute left-1/2 -translate-x-1/2 top-full w-120 bg-white border border-[#e5e7eb] shadow-[0_20px_40px_-12px_rgba(0,0,0,0.15)] rounded-2xl overflow-hidden p-3"
                   >
                     <p className="px-4 py-2 text-[10px] font-bold uppercase tracking-wider text-[#9ca3af]">
                       Expertises &amp; Ingénierie
                     </p>
-                    <div className="space-y-1">
-                      {SERVICES.map((item, index) => (
-                        <motion.div
-                          key={item.href}
-                          custom={index}
-                          variants={itemVariants}
-                          initial="hidden"
-                          animate="visible"
-                          role="none"
-                        >
-                          <Link
-                            href={item.href}
-                            role="menuitem"
-                            onClick={() => setIsDesktopServicesOpen(false)}
-                            className="flex items-center px-4 py-3 text-sm text-[#4b5563] hover:bg-[#fff1f1] hover:text-[#ff3131] transition-all rounded-xl group/item"
+                    
+                    {/* Grille 2 colonnes avec centrage automatique du dernier élément */}
+                    <div className="grid grid-cols-2 gap-2">
+                      {SERVICES.map((item, index) => {
+                        const isLastOdd = SERVICES.length % 2 !== 0 && index === SERVICES.length - 1;
+                        return (
+                          <motion.div
+                            key={item.href}
+                            custom={index}
+                            variants={itemVariants}
+                            initial="hidden"
+                            animate="visible"
+                            role="none"
+                            className={isLastOdd ? "col-span-2 flex justify-center" : ""}
                           >
-                            <item.icon className="w-4 h-4 mr-3 text-[#ff3131] opacity-70 group-hover/item:opacity-100 transition-opacity" />
-                            <span className="flex-1">{item.title}</span>
-                          </Link>
-                        </motion.div>
-                      ))}
+                            <Link
+                              href={item.href}
+                              role="menuitem"
+                              onClick={() => setIsDesktopServicesOpen(false)}
+                              className={`flex flex-col items-center text-center px-4 py-4 text-sm text-[#4b5563] hover:bg-[#fff1f1] hover:text-[#ff3131] transition-all rounded-xl group/item ${
+                                isLastOdd ? "w-1/2" : ""
+                              }`}
+                            >
+                              <item.icon className="w-8 h-8 mb-2 text-[#ff3131] opacity-70 group-hover/item:opacity-100 transition-opacity" />
+                              <span className="font-medium">{item.title}</span>
+                            </Link>
+                          </motion.div>
+                        );
+                      })}
                     </div>
                   </motion.div>
                 )}
@@ -293,16 +297,6 @@ export default function Header() {
 
           {/* ── Boutons CTA ──────────────────────────────────────────────── */}
           <div className="flex items-center space-x-3 sm:space-x-4">
-            {/* <motion.div whileHover={{ scale: 1.02 }} whileTap={{ scale: 0.98 }}>
-              <Link
-                href="/contact"
-                className="px-3 sm:px-6 py-2.5 border border-[#e5e7eb] text-[#111827] font-semibold hover:border-[#111827] hover:bg-[#f9fafb] transition-all text-sm flex items-center gap-2 rounded-md"
-              >
-                <Phone className="w-4 h-4" />
-                <span className="hidden sm:inline">Contact</span>
-              </Link>
-            </motion.div> */}
-
             <motion.div whileHover={{ scale: 1.02 }} whileTap={{ scale: 0.98 }}>
               <Link
                 href="/demarrer"
@@ -331,7 +325,7 @@ export default function Header() {
               className="lg:hidden overflow-hidden border-t border-[#e5e7eb] bg-white"
             >
               <div className="py-4 space-y-3">
-                {/* Services mobile */}
+                {/* Services mobile avec grille 2 colonnes et centrage automatique */}
                 <div className="px-4">
                   <button
                     onClick={() => setIsMobileServicesOpen((prev) => !prev)}
@@ -360,25 +354,32 @@ export default function Header() {
                         exit="exit"
                         className="overflow-hidden"
                       >
-                        <div className="pl-4 mt-2 space-y-1 border-l-2 border-[#ff3131]/20">
-                          {SERVICES.map((item, index) => (
-                            <motion.div
-                              key={item.href}
-                              custom={index}
-                              variants={itemVariants}
-                              initial="hidden"
-                              animate="visible"
-                            >
-                              <Link
-                                href={item.href}
-                                onClick={closeMobileMenu}
-                                className="flex items-center px-4 py-3 text-sm text-[#4b5563] hover:bg-[#fff1f1] hover:text-[#ff3131] transition-all rounded-xl"
+                        {/* Grille 2 colonnes pour mobile avec centrage */}
+                        <div className="grid grid-cols-2 gap-2 mt-2">
+                          {SERVICES.map((item, index) => {
+                            const isLastOdd = SERVICES.length % 2 !== 0 && index === SERVICES.length - 1;
+                            return (
+                              <motion.div
+                                key={item.href}
+                                custom={index}
+                                variants={itemVariants}
+                                initial="hidden"
+                                animate="visible"
+                                className={isLastOdd ? "col-span-2 flex justify-center" : ""}
                               >
-                                <item.icon className="w-4 h-4 mr-3 text-[#ff3131] opacity-70" />
-                                <span>{item.title}</span>
-                              </Link>
-                            </motion.div>
-                          ))}
+                                <Link
+                                  href={item.href}
+                                  onClick={closeMobileMenu}
+                                  className={`flex flex-col items-center text-center px-3 py-4 text-sm text-[#4b5563] hover:bg-[#fff1f1] hover:text-[#ff3131] transition-all rounded-xl ${
+                                    isLastOdd ? "w-1/2" : ""
+                                  }`}
+                                >
+                                  <item.icon className="w-6 h-6 mb-2 text-[#ff3131] opacity-70" />
+                                  <span className="text-xs">{item.title}</span>
+                                </Link>
+                              </motion.div>
+                            );
+                          })}
                         </div>
                       </motion.div>
                     )}
