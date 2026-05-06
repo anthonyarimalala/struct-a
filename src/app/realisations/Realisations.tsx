@@ -1,76 +1,94 @@
 "use client";
 
-import { motion, Variants } from "framer-motion";
+import { useState } from "react";
+import { motion, AnimatePresence, Variants } from "framer-motion";
 import Image from "next/image";
-import { MapPin, Ruler, ImageIcon } from "lucide-react";
+import {
+  Box,
+  PenTool,
+  FileCheck,
+  Building2,
+} from "lucide-react";
 
 // --------------------------------------------------
-// Données (images = "" pour les remplacer plus tard)
+// Services mis en avant
 // --------------------------------------------------
-const PROJECTS = [
+const SERVICES = [
   {
     id: 1,
-    title: "Maison contemporaine",
-    category: "Permis de construire",
-    city: "Bordeaux",
-    surface: "180 m²",
+    service: "Modélisation 3D",
+    example: "Maison contemporaine",
+    description:
+      "Visualisation réaliste de votre futur habitat : volumes, matériaux, lumière naturelle. Un projet de villa à Nice modélisé avant dépôt du permis.",
     image: "",
-    alt: "Vue 3D d'une maison contemporaine",
+    alt: "Aperçu 3D d'une maison contemporaine",
+    icon: Box,
   },
   {
     id: 2,
-    title: "Extension bois",
-    category: "Déclaration préalable",
-    city: "Lyon",
-    surface: "45 m²",
+    service: "Conception de plan",
+    example: "Plan d’aménagement intérieur",
+    description:
+      "Plans d’architecte détaillés pour une rénovation complète (cloisonnement, circulations, éclairage) d’un loft à Nantes.",
     image: "",
-    alt: "Plan d'extension en ossature bois",
+    alt: "Plan d'étage d'un loft",
+    icon: PenTool,
   },
   {
     id: 3,
-    title: "Surélévation",
-    category: "Permis de construire",
-    city: "Paris",
-    surface: "60 m²",
+    service: "Déclaration préalable",
+    example: "Extension en ossature bois",
+    description:
+      "Dossier DP complet pour une extension de 45 m² à Lyon. Notice paysagère, plans de masse et façades, formulaires Cerfa.",
     image: "",
-    alt: "Coupe de surélévation",
+    alt: "Plan d'une extension bois",
+    icon: FileCheck,
   },
   {
     id: 4,
-    title: "Rénovation de grange",
-    category: "Déclaration préalable",
-    city: "Toulouse",
-    surface: "120 m²",
+    service: "Permis de construire",
+    example: "Construction neuve 150 m²",
+    description:
+      "Montage et suivi du permis pour une maison individuelle à Bordeaux. Conformité PLU, insertion graphique, gestion des délais.",
     image: "",
-    alt: "Plan de rénovation d'une grange",
-  },
-  {
-    id: 5,
-    title: "Villa méditerranéenne",
-    category: "Permis de construire",
-    city: "Nice",
-    surface: "250 m²",
-    image: "",
-    alt: "Perspective d'une villa méditerranéenne",
-  },
-  {
-    id: 6,
-    title: "Loft industriel",
-    category: "Permis de construire",
-    city: "Nantes",
-    surface: "95 m²",
-    image: "",
-    alt: "Plan d'aménagement d'un loft",
+    alt: "Pièce graphique d'un permis de construire",
+    icon: Building2,
   },
 ];
 
-// Animation de la carte au chargement
+const FILTERS = [
+  "Tous",
+  "Modélisation 3D",
+  "Conception de plan",
+  "Déclaration préalable",
+  "Permis de construire",
+];
+
+// Animation des cartes
 const cardVariants: Variants = {
   hidden: { opacity: 0, y: 20 },
   visible: { opacity: 1, y: 0, transition: { duration: 0.5, ease: "easeOut" } },
+  exit: { opacity: 0, y: -10, transition: { duration: 0.2 } },
+};
+
+const containerVariants: Variants = {
+  hidden: {},
+  visible: {
+    transition: {
+      staggerChildren: 0.1,
+    },
+  },
 };
 
 export default function RealisationsPage() {
+  const [activeFilter, setActiveFilter] = useState("Tous");
+
+  // Filtrage des services
+  const filteredServices =
+    activeFilter === "Tous"
+      ? SERVICES
+      : SERVICES.filter((s) => s.service === activeFilter);
+
   return (
     <main className="relative min-h-screen bg-white overflow-hidden font-sans text-gray-900">
       {/* Fond subtil en haut */}
@@ -82,82 +100,95 @@ export default function RealisationsPage() {
           initial={{ opacity: 0, y: -8 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5 }}
-          className="text-center mb-16"
+          className="text-center mb-12"
         >
           <h1 className="text-4xl md:text-5xl font-bold tracking-tight text-[#0F1C2E]">
-            Nos réalisations
+            Nos services
           </h1>
           <p className="mt-4 text-lg text-gray-500 max-w-xl mx-auto">
-            Découvrez quelques-uns des projets que nous avons accompagnés.
+            De la conception 3D au permis de construire, nous vous accompagnons à
+            chaque étape de votre projet.
           </p>
         </motion.div>
 
-        {/* Grille des projets (sans filtre) */}
-        <motion.div
-          className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, margin: "-50px" }}
-          variants={{
-            visible: { transition: { staggerChildren: 0.1 } },
-          }}
-        >
-          {PROJECTS.map((project) => (
-            <motion.div
-              key={project.id}
-              variants={cardVariants}
-              className="group bg-white border border-gray-100 rounded-2xl overflow-hidden shadow-sm hover:shadow-lg hover:-translate-y-1 transition-all duration-300"
+        {/* Barre de filtrage */}
+        <div className="flex flex-wrap justify-center gap-3 mb-12">
+          {FILTERS.map((filter) => (
+            <button
+              key={filter}
+              onClick={() => setActiveFilter(filter)}
+              className={`px-5 py-2 text-sm font-medium rounded-full border transition-all duration-300 ${
+                activeFilter === filter
+                  ? "bg-[#0F1C2E] text-white border-[#0F1C2E] shadow-md"
+                  : "bg-white text-[#0F1C2E] border-gray-200 hover:bg-[#F6EDE4] hover:border-[#C6A96B]/30"
+              }`}
             >
-              {/* Image ou placeholder */}
-              <div className="relative w-full h-56 overflow-hidden">
-                {project.image ? (
-                  <Image
-                    src={project.image}
-                    alt={project.alt}
-                    fill
-                    className="object-cover transition-transform duration-500 group-hover:scale-105"
-                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                  />
-                ) : (
-                  <div className="w-full h-full bg-[#F6EDE4] flex items-center justify-center">
-                    <ImageIcon className="w-12 h-12 text-[#C6A96B]/40" />
-                  </div>
-                )}
-                {/* Overlay au survol */}
-                <div className="absolute inset-0 bg-[#0F1C2E]/0 group-hover:bg-[#0F1C2E]/10 transition-colors duration-300 pointer-events-none" />
-              </div>
-
-              {/* Contenu */}
-              <div className="p-5">
-                <span className="inline-block mb-2 px-3 py-1 text-xs font-medium rounded-full bg-[#F6EDE4] text-[#0F1C2E]">
-                  {project.category}
-                </span>
-                <h3 className="text-lg font-semibold text-[#0F1C2E] mb-2">
-                  {project.title}
-                </h3>
-                <div className="flex items-center gap-4 text-sm text-gray-500">
-                  <span className="flex items-center gap-1">
-                    <MapPin className="w-4 h-4 text-[#C6A96B]" />
-                    {project.city}
-                  </span>
-                  <span className="flex items-center gap-1">
-                    <Ruler className="w-4 h-4 text-[#C6A96B]" />
-                    {project.surface}
-                  </span>
-                </div>
-              </div>
-            </motion.div>
+              {filter}
+            </button>
           ))}
-        </motion.div>
+        </div>
 
-        {/* Message si jamais aucun projet (garde-fou) */}
-        {PROJECTS.length === 0 && (
+        {/* Grille des services avec animation de filtrage */}
+        <AnimatePresence mode="wait">
+          <motion.div
+            key={activeFilter} // Nouvelle clé pour rejouer l'animation d'entrée
+            className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-2 gap-6"
+            initial="hidden"
+            animate="visible"
+            variants={containerVariants}
+          >
+            {filteredServices.map((item) => {
+              const IconComponent = item.icon;
+              return (
+                <motion.div
+                  key={item.id}
+                  variants={cardVariants}
+                  exit="exit"
+                  layout
+                  className="group bg-white border border-gray-100 rounded-2xl overflow-hidden shadow-sm hover:shadow-lg hover:-translate-y-1 transition-all duration-300 flex flex-col sm:flex-row"
+                >
+                  {/* Image ou icône placeholder */}
+                  <div className="relative w-full sm:w-1/3 h-48 sm:h-auto overflow-hidden bg-[#F6EDE4] flex items-center justify-center">
+                    {item.image ? (
+                      <Image
+                        src={item.image}
+                        alt={item.alt}
+                        fill
+                        className="object-cover transition-transform duration-500 group-hover:scale-105"
+                        sizes="(max-width: 640px) 100vw, 50vw"
+                      />
+                    ) : (
+                      <IconComponent className="w-16 h-16 text-[#C6A96B]/60 transition-colors group-hover:text-[#C6A96B]" />
+                    )}
+                    <div className="absolute inset-0 bg-[#0F1C2E]/0 group-hover:bg-[#0F1C2E]/5 transition-colors duration-300 pointer-events-none" />
+                  </div>
+
+                  {/* Contenu */}
+                  <div className="p-5 sm:w-2/3 flex flex-col justify-center">
+                    <span className="inline-block mb-2 px-3 py-1 text-xs font-medium rounded-full bg-[#F6EDE4] text-[#0F1C2E] self-start">
+                      {item.service}
+                    </span>
+                    <h3 className="text-lg font-semibold text-[#0F1C2E] mb-2">
+                      {item.example}
+                    </h3>
+                    <p className="text-sm text-gray-500 leading-relaxed">
+                      {item.description}
+                    </p>
+                  </div>
+                </motion.div>
+              );
+            })}
+          </motion.div>
+        </AnimatePresence>
+
+        {/* Message si aucun service ne correspond (sécurité) */}
+        {filteredServices.length === 0 && (
           <motion.p
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             className="text-center text-gray-500 mt-10"
           >
-            Aucune réalisation pour le moment.
+            Aucun service trouvé pour ce filtre.
           </motion.p>
         )}
 
@@ -177,7 +208,7 @@ export default function RealisationsPage() {
             votre permis.
           </p>
           <a
-            href="/contact"
+            href="/demarrer"
             className="inline-block px-8 py-3 rounded-full bg-[#0F1C2E] text-white font-medium shadow-lg shadow-[#0F1C2E]/10 hover:bg-[#0F1C2E]/90 transition-all"
           >
             Contactez-nous

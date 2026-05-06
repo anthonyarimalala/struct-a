@@ -6,7 +6,6 @@ import {
   Search,
   PenTool,
   Send,
-  ChevronDown,
 } from "lucide-react";
 
 const STEPS = [
