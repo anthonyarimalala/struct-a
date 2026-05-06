@@ -134,7 +134,7 @@ export default function Footer() {
 
             <motion.div whileHover={{ scale: 1.03 }} whileTap={{ scale: 0.98 }}>
               <Link
-                href="/#demarrer"
+                href="/demarrer"
                 className="inline-flex items-center gap-2 px-7 py-3 text-white font-bold text-sm rounded-full shadow-[0_10px_25px_-5px_rgba(255,49,49,0.5)]"
                 style={{
                   background:

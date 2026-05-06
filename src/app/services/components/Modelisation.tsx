@@ -99,7 +99,7 @@ export default function Modelisation() {
               </div>
 
               <Link
-                href="/contact"
+                href="/demarrer"
                 className="inline-flex items-center justify-center gap-2 w-full px-6 py-3 bg-[#C6A96B] text-[#130e0f] rounded-xl font-semibold hover:bg-[#C6A96B]/90 transition-all group"
               >
                 Demander un devis

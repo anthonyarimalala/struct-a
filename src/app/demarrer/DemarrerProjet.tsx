@@ -9,13 +9,12 @@ import {
   MapPin,
   Send,
   CheckCircle,
-  Upload,
   Home,
   Ruler,
 } from "lucide-react";
 import Link from "next/link";
 
-// Variantes d’animation réutilisables
+// Variantes d'animation réutilisables
 const fadeUp = {
   hidden: { opacity: 0, y: 10 },
   visible: { opacity: 1, y: 0, transition: { duration: 0.5 } },
@@ -25,12 +24,13 @@ export default function DemarrerProjetPage() {
   const [form, setForm] = useState({
     projectType: "",
     surface: "",
-    address: "",
+    street: "",
+    postalCode: "",
+    city: "",
     description: "",
     name: "",
     email: "",
     phone: "",
-    files: [] as File[],
     consent: false,
   });
 
@@ -49,17 +49,34 @@ export default function DemarrerProjetPage() {
     }
   };
 
-  const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    if (e.target.files) {
-      setForm({ ...form, files: Array.from(e.target.files) });
-    }
-  };
-
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    // Ici, intégrez votre envoi vers API / email
-    console.log("Projet soumis :", form);
-    setSubmitted(true);
+
+    try {
+      await fetch(
+        "https://script.google.com/macros/s/AKfycbx7BRESibJn-re3w2-6TDWHL1Lj6rGpncidfnRCMrfvyErpNIH6uDrq9QeElhvoT9Fx/exec",
+        {
+          method: "POST",
+          body: JSON.stringify({
+            typeProjet: form.projectType,
+            surface: form.surface,
+            rue: form.street,
+            codePostal: form.postalCode,
+            ville: form.city,
+            description: form.description,
+            nom: form.name,
+            email: form.email,
+            telephone: form.phone,
+            politique: form.consent,
+            key: "SECRET123",
+          }),
+        }
+      );
+
+      setSubmitted(true);
+    } catch (error) {
+      console.error("Erreur envoi :", error);
+    }
   };
 
   return (
@@ -80,7 +97,8 @@ export default function DemarrerProjetPage() {
             Démarrez votre projet
           </h1>
           <p className="mt-4 text-lg text-gray-500 max-w-lg mx-auto">
-            Remplissez ce formulaire en quelques minutes et recevez une proposition adaptée à votre projet.
+            Remplissez ce formulaire en quelques minutes et recevez une
+            proposition adaptée à votre projet.
           </p>
         </motion.div>
 
@@ -91,7 +109,10 @@ export default function DemarrerProjetPage() {
             initial="hidden"
             whileInView="visible"
             viewport={{ once: true }}
-            variants={{ hidden: {}, visible: { transition: { staggerChildren: 0.08 } } }}
+            variants={{
+              hidden: {},
+              visible: { transition: { staggerChildren: 0.08 } },
+            }}
             className="space-y-8 bg-white border border-gray-100 rounded-2xl p-6 md:p-10 shadow-sm"
           >
             {/* Étape 1 : Détails du projet */}
@@ -104,7 +125,10 @@ export default function DemarrerProjetPage() {
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
                 {/* Type de projet */}
                 <div>
-                  <label htmlFor="projectType" className="block text-sm font-medium text-gray-700 mb-1">
+                  <label
+                    htmlFor="projectType"
+                    className="block text-sm font-medium text-gray-700 mb-1"
+                  >
                     Type de projet <span className="text-[#de1f24]">*</span>
                   </label>
                   <select
@@ -118,15 +142,23 @@ export default function DemarrerProjetPage() {
                     <option value="" disabled>
                       Sélectionnez...
                     </option>
-                    <option value="Permis de construire">Permis de construire</option>
-                    <option value="Déclaration préalable">Déclaration préalable</option>
-                    <option value="Autre">Autre / Je ne sais pas</option>
+                    <option value="Modélisation 3D">Modélisation 3D</option>
+                    <option value="Permis de construire">
+                      Permis de construire
+                    </option>
+                    <option value="Déclaration préalable">
+                      Déclaration préalable
+                    </option>
+                    <option value="Autre">Autre</option>
                   </select>
                 </div>
 
                 {/* Surface approximative */}
                 <div>
-                  <label htmlFor="surface" className="block text-sm font-medium text-gray-700 mb-1">
+                  <label
+                    htmlFor="surface"
+                    className="block text-sm font-medium text-gray-700 mb-1"
+                  >
                     Surface approximative (m²)
                   </label>
                   <div className="relative">
@@ -144,28 +176,53 @@ export default function DemarrerProjetPage() {
                 </div>
               </div>
 
-              {/* Adresse du terrain */}
-              <div>
-                <label htmlFor="address" className="block text-sm font-medium text-gray-700 mb-1">
+              {/* Adresse du terrain - séparée en 3 champs */}
+              <div className="space-y-4">
+                <label className="block text-sm font-medium text-gray-700 mb-1">
                   Adresse du terrain
                 </label>
+
                 <div className="relative">
                   <input
                     type="text"
-                    id="address"
-                    name="address"
-                    value={form.address}
+                    id="street"
+                    name="street"
+                    value={form.street}
                     onChange={handleChange}
-                    placeholder="Numéro, rue, code postal, ville"
+                    placeholder="Numéro et nom de rue"
                     className="w-full pl-4 pr-10 py-3 rounded-xl border border-gray-200 bg-gray-50 focus:bg-white focus:border-[#C6A96B] focus:ring-2 focus:ring-[#C6A96B]/20 outline-none transition-all"
                   />
                   <MapPin className="absolute right-3 top-3.5 w-5 h-5 text-gray-400" />
+                </div>
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <input
+                    type="text"
+                    id="postalCode"
+                    name="postalCode"
+                    value={form.postalCode}
+                    onChange={handleChange}
+                    placeholder="Code postal"
+                    className="w-full px-4 py-3 rounded-xl border border-gray-200 bg-gray-50 focus:bg-white focus:border-[#C6A96B] focus:ring-2 focus:ring-[#C6A96B]/20 outline-none transition-all"
+                  />
+                  <input
+                    type="text"
+                    id="city"
+                    name="city"
+                    value={form.city}
+                    onChange={handleChange}
+                    placeholder="Ville"
+                    className="w-full px-4 py-3 rounded-xl border border-gray-200 bg-gray-50 focus:bg-white focus:border-[#C6A96B] focus:ring-2 focus:ring-[#C6A96B]/20 outline-none transition-all"
+                  />
                 </div>
               </div>
 
               {/* Description du projet */}
               <div>
-                <label htmlFor="description" className="block text-sm font-medium text-gray-700 mb-1">
+                <label
+                  htmlFor="description"
+                  className="block text-sm font-medium text-gray-700 mb-1"
+                >
                   Description du projet
                 </label>
                 <textarea
@@ -178,38 +235,13 @@ export default function DemarrerProjetPage() {
                   className="w-full px-4 py-3 rounded-xl border border-gray-200 bg-gray-50 focus:bg-white focus:border-[#C6A96B] focus:ring-2 focus:ring-[#C6A96B]/20 outline-none transition-all resize-none"
                 />
               </div>
-
-              {/* Pièces jointes (optionnel) */}
-              <div>
-                <label className="block text-sm font-medium text-gray-700 mb-1">
-                  Pièces jointes (plans, photos, croquis)
-                </label>
-                <label
-                  htmlFor="file-upload"
-                  className="flex items-center justify-center gap-2 w-full px-4 py-4 border border-dashed border-gray-300 rounded-xl bg-gray-50 hover:border-[#C6A96B] cursor-pointer transition-colors"
-                >
-                  <Upload className="w-5 h-5 text-gray-400" />
-                  <span className="text-sm text-gray-500">
-                    {form.files.length > 0
-                      ? `${form.files.length} fichier(s) sélectionné(s)`
-                      : "Cliquez pour téléverser vos fichiers"}
-                  </span>
-                  <input
-                    id="file-upload"
-                    type="file"
-                    multiple
-                    onChange={handleFileChange}
-                    className="hidden"
-                  />
-                </label>
-                <p className="mt-1 text-xs text-gray-400">
-                  Formats acceptés : PDF, JPG, PNG, max 10 Mo par fichier
-                </p>
-              </div>
             </motion.div>
 
             {/* Étape 2 : Vos coordonnées */}
-            <motion.div variants={fadeUp} className="space-y-5 pt-4 border-t border-gray-100">
+            <motion.div
+              variants={fadeUp}
+              className="space-y-5 pt-4 border-t border-gray-100"
+            >
               <h2 className="text-xl font-bold text-[#0F1C2E] flex items-center gap-2">
                 <FileText className="w-5 h-5 text-[#C6A96B]" />
                 Vos coordonnées
@@ -217,7 +249,10 @@ export default function DemarrerProjetPage() {
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
                 <div>
-                  <label htmlFor="name" className="block text-sm font-medium text-gray-700 mb-1">
+                  <label
+                    htmlFor="name"
+                    className="block text-sm font-medium text-gray-700 mb-1"
+                  >
                     Nom complet <span className="text-[#de1f24]">*</span>
                   </label>
                   <input
@@ -232,7 +267,10 @@ export default function DemarrerProjetPage() {
                   />
                 </div>
                 <div>
-                  <label htmlFor="email" className="block text-sm font-medium text-gray-700 mb-1">
+                  <label
+                    htmlFor="email"
+                    className="block text-sm font-medium text-gray-700 mb-1"
+                  >
                     Email <span className="text-[#de1f24]">*</span>
                   </label>
                   <div className="relative">
@@ -252,7 +290,10 @@ export default function DemarrerProjetPage() {
               </div>
 
               <div>
-                <label htmlFor="phone" className="block text-sm font-medium text-gray-700 mb-1">
+                <label
+                  htmlFor="phone"
+                  className="block text-sm font-medium text-gray-700 mb-1"
+                >
                   Téléphone
                 </label>
                 <div className="relative">
@@ -281,8 +322,12 @@ export default function DemarrerProjetPage() {
                   className="mt-1 accent-[#C6A96B]"
                 />
                 <label htmlFor="consent" className="text-sm text-gray-600">
-                  J&apos;accepte que mes données soient utilisées pour me recontacter dans le cadre de ce projet.{" "}
-                  <a href="/confidentialite" className="underline text-[#C6A96B] hover:text-[#0F1C2E]">
+                  J&apos;accepte que mes données soient utilisées pour me
+                  recontacter dans le cadre de ce projet.{" "}
+                  <a
+                    href="/confidentialite"
+                    className="underline text-[#C6A96B] hover:text-[#0F1C2E]"
+                  >
                     Politique de confidentialité
                   </a>
                 </label>
@@ -299,7 +344,7 @@ export default function DemarrerProjetPage() {
                 Envoyer ma demande
               </button>
               <p className="mt-2 text-xs text-gray-400 text-center">
-                Réponse sous 24h ouvrées 
+                Réponse sous 24h ouvrées
               </p>
             </motion.div>
           </motion.form>
@@ -315,7 +360,8 @@ export default function DemarrerProjetPage() {
               Votre projet est bien enregistré !
             </h2>
             <p className="text-gray-600 max-w-md mx-auto mb-6">
-              Nous analysons vos informations et reviendrons vers vous dans les 24 heures ouvrées avec une proposition personnalisée.
+              Nous analysons vos informations et reviendrons vers vous dans les
+              24 heures ouvrées avec une proposition personnalisée.
             </p>
             <Link
               href="/"

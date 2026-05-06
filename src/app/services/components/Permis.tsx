@@ -2,29 +2,27 @@
 
 import { motion, useInView } from "framer-motion";
 import { useRef } from "react";
-import { 
-  Hammer, 
+import {
+  Hammer,
   ClipboardList,
   Scale,
   Award,
   ArrowRight,
-  CheckCircle2
+  CheckCircle2,
 } from "lucide-react";
 import Link from "next/link";
-
 
 const FEATURES = [
   "Maison individuelle ou extension",
   "Plan de situation et de masse",
   "Plan des façades et coupe",
   "Notice descriptive complète",
-  "Insertion paysagère"
+  "Insertion paysagère",
 ];
 
 export default function Permis() {
   const ref = useRef(null);
   const isInView = useInView(ref, { once: true, margin: "-100px" });
-
 
   return (
     <section id="permis" ref={ref} className="relative py-24 overflow-hidden">
@@ -32,7 +30,7 @@ export default function Permis() {
       <div className="absolute inset-0 bg-linear-to-br from-white via-[#f0f2f5] to-white" />
       <div className="absolute top-40 right-0 w-96 h-96 bg-[#0F1C2E]/5 rounded-full blur-3xl" />
       <div className="absolute bottom-20 left-20 w-80 h-80 bg-[#C6A96B]/5 rounded-full blur-3xl" />
-      
+
       <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Badge */}
         <motion.div
@@ -65,8 +63,6 @@ export default function Permis() {
                 </p>
               </div>
             </div>
-
-            
           </motion.div>
 
           {/* Droite - Contenu */}
@@ -79,10 +75,10 @@ export default function Permis() {
             <h2 className="text-4xl md:text-5xl font-bold text-[#130e0f]">
               Permis de <span className="text-[#C6A96B]">Construire</span>
             </h2>
-            
+
             <p className="text-gray-600 leading-relaxed">
-              Le sésame indispensable pour vos constructions neuves ou extensions 
-              de plus de 40m². Un dossier complet et conforme au PLU.
+              Le sésame indispensable pour vos constructions neuves ou
+              extensions de plus de 40m². Un dossier complet et conforme au PLU.
             </p>
 
             <div className="space-y-3">
@@ -92,7 +88,10 @@ export default function Permis() {
               </h4>
               <div className="grid grid-cols-2 gap-2">
                 {FEATURES.map((feature, idx) => (
-                  <div key={idx} className="flex items-center gap-2 text-sm text-gray-600">
+                  <div
+                    key={idx}
+                    className="flex items-center gap-2 text-sm text-gray-600"
+                  >
                     <CheckCircle2 className="w-4 h-4 text-[#C6A96B]" />
                     <span>{feature}</span>
                   </div>
@@ -101,7 +100,7 @@ export default function Permis() {
             </div>
 
             <Link
-              href="/contact"
+              href="/demarrer"
               className="inline-flex items-center justify-center gap-2 w-full px-6 py-3 bg-[#0F1C2E] text-white rounded-xl font-semibold hover:bg-[#0F1C2E]/90 transition-all group"
             >
               Demander mon permis
@@ -111,8 +110,9 @@ export default function Permis() {
             <div className="flex items-center gap-3 p-3 bg-[#C6A96B]/10 rounded-xl">
               <Scale className="w-5 h-5 text-[#C6A96B] shrink-0" />
               <p className="text-xs text-gray-600">
-                <span className="font-semibold">Projet {">"} 150m² ?</span> Obligation d&apos;architecte — 
-                Nous vous accompagnons avec nos partenaires.
+                <span className="font-semibold">Projet {">"} 150m² ?</span>{" "}
+                Obligation d&apos;architecte — Nous vous accompagnons avec nos
+                partenaires.
               </p>
             </div>
           </motion.div>

@@ -22,7 +22,7 @@ export default function CTASection() {
             Échangeons ensemble autour de vos besoins
           </p>
           <motion.a
-            href="/contact"
+            href="/demarrer"
             whileHover={{ scale: 1.05 }}
             whileTap={{ scale: 0.95 }}
             className="inline-flex items-center gap-2 px-8 py-4 bg-[#C6A96B] text-[#130e0f] rounded-full font-semibold shadow-lg hover:shadow-xl transition-all"
